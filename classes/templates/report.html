@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Report an issue | SizaLink</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div th:replace="~{fragments/nav :: nav}"></div><main class="container narrow"><p class="eyebrow">COMMUNITY VOICE</p><h1>Report a local issue</h1><p class="muted">Share enough detail for the community record to be useful. Avoid including sensitive personal information.</p>
+<form class="form-card" method="post" action="/report">
+<label>Your name<input name="reporterName" required maxlength="100"></label>
+<label>Email (optional)<input type="email" name="email" maxlength="150"></label>
+<div class="form-grid"><label>Service category<select name="category" required><option value="">Choose category</option><option>Water supply</option><option>Electricity</option><option>Roads and potholes</option><option>Waste collection</option><option>Sanitation / sewage</option><option>Streetlights</option><option>Other</option></select></label>
+<label>Community / area<input name="area" required placeholder="e.g. Mashemong, Hammanskraal"></label></div>
+<label>Describe the problem<textarea name="description" required minlength="10" maxlength="2000" rows="5"></textarea></label>
+<div class="form-grid"><label>Severity<select name="severity"><option value="1">1 — Low</option><option value="2">2</option><option value="3" selected>3 — Moderate</option><option value="4">4</option><option value="5">5 — Severe</option></select></label>
+<label>Estimated people affected<input type="number" name="affectedPeople" min="0" max="100000" value="1"></label></div>
+<div class="form-grid"><label>How long has this been happening? (days)<input type="number" name="durationDays" min="0" max="3650" value="1"></label>
+<label class="check-label"><input type="checkbox" name="safetyRisk" value="true"> There is a safety or health risk</label></div>
+<button class="btn primary" type="submit">Submit report →</button></form></main>
+<footer>© 2026 Mosa Nkuna · SizaLink Founder Edition · <span class="watermark">SL-2026-001</span></footer><script src="/js/theme.js"></script></body></html>
